@@ -1,0 +1,9 @@
+{
+  "name": "Copy of Kheti-Rakshak: Digital Biosecurity Platform",
+  "description": "A comprehensive biosecurity management platform for Indian agriculture featuring offline-first mobile tools, real-time risk scoring, and Gemini-powered image compliance checking.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
