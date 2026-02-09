@@ -102,7 +102,7 @@ export async function decodeAudioData(
 }
 
 export const connectLiveAssistant = (callbacks: any, language: string) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
   return ai.live.connect({
     model: 'gemini-2.5-flash-native-audio-preview-12-2025',
     callbacks,
@@ -117,7 +117,7 @@ export const connectLiveAssistant = (callbacks: any, language: string) => {
 };
 
 export const runBiosecurityCheck = async (modelType: BiosecurityModelType, base64Image: string) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
   const schemas: Record<BiosecurityModelType, any> = {
     PPE_FOOTBATH: {
       type: Type.OBJECT,
@@ -187,7 +187,7 @@ export const getCertificationRequirements = async (params: {
   current_tier: string;
   next_tier: string;
 }): Promise<CertificationTier> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
   const promptText = `
     You are a livestock biosecurity certification expert designing tier-based certification programs for poultry and pig farmers in India.
   `;
@@ -252,7 +252,7 @@ export const getCertificationROI = async (params: {
   current_price: number;
   state: string;
 }): Promise<CertificationROI> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
   const promptText = `
     You are an agricultural economist helping farmers understand the financial benefits of biosecurity certification in India.
   `;
@@ -369,7 +369,7 @@ export const getMarketplaceListings = async (params: {
   months_certified: number;
   incident_count: number;
 }): Promise<MarketplaceData> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
   const promptText = `
     You are a B2B marketplace specialist creating buyer listings for certified farms in India.
   `;
@@ -477,7 +477,7 @@ export const getTrainingCurriculum = async (params: {
   state: string;
   language: string;
 }): Promise<TrainingCurriculum> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
   const promptText = `
     You are an agricultural extension specialist designing training modules for poultry/pig farmers in India seeking Gold biosecurity certification.
   `;
@@ -610,7 +610,7 @@ export const getPersonalizedProgressUpdate = async (params: {
   photo_compliance: number;
   incomplete_requirements: string[];
 }): Promise<ProgressUpdate> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
   const promptText = `
     You are a supportive agricultural coach helping a farmer progress toward their certification goal in India.
   `;
@@ -704,7 +704,7 @@ export const getGovernmentBenefits = async (params: {
   animal_type: string;
   size_category: string;
 }): Promise<GovBenefitsResponse> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
   const promptText = `
     You are a government agriculture scheme expert helping farmers understand benefits available through biosecurity certification.
     
@@ -830,7 +830,7 @@ export const getGovernmentBenefits = async (params: {
 };
 
 export const getAssistantChatResponse = async (message: string, history: any[], language: string = 'en') => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
   const systemInstruction = `You are AI Sahayak, for Indian farmers. Speak ${language}.`;
   const chat: Chat = ai.chats.create({
     model: 'gemini-3-pro-preview',
@@ -845,7 +845,7 @@ export const getAssistantChatResponse = async (message: string, history: any[], 
 };
 
 export const getOutbreakForecast = async (district: string, historicalData: any) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
   const systemInstruction = "Epidemiological forecast model. Return JSON.";
   const promptText = `Generate an outbreak forecast for ${district} based on ${JSON.stringify(historicalData)}.`;
   const response = await ai.models.generateContent({
@@ -875,7 +875,7 @@ export const getOutbreakForecast = async (district: string, historicalData: any)
 };
 
 export const analyzeDiseaseSymptoms = async (base64Image: string, animalType: string, symptoms?: string) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
   const systemInstruction = "Veterinary expert. Return JSON assessment.";
   const promptText = `Analyze ${animalType}. Symptoms: ${symptoms || 'None'}.`;
   const response = await ai.models.generateContent({
@@ -909,7 +909,7 @@ export const analyzeDiseaseSymptoms = async (base64Image: string, animalType: st
 };
 
 export const generateIncidentSummary = async (incidentData: any) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
   const systemInstruction = "Professional vet summary as JSON.";
   const promptText = `Generate summary for ${JSON.stringify(incidentData)}`;
   const response = await ai.models.generateContent({
@@ -935,7 +935,7 @@ export const generateIncidentSummary = async (incidentData: any) => {
 };
 
 export const generateGovInsights = async (regionalStats: any) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
   const promptText = `Analyze stats: ${JSON.stringify(regionalStats)}`;
   const response = await ai.models.generateContent({
     model: 'gemini-3-pro-preview',
