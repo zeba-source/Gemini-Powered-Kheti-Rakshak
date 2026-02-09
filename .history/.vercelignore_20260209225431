@@ -1,0 +1,7 @@
+requirements.txt
+*.pyc
+__pycache__
+*.py
+.history
+.env
+.env.local
