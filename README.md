@@ -1,4 +1,4 @@
-# 🛡️ Kheti-Rakshak (Farm-Protector)
+# 🛡️ AI-Based Livestock Disease Surveillance Platform
 ### *Next-Gen Digital Biosecurity Management Platform*
 
 **Hackathon Submission:** Gemini 3 Hackathon 2025
