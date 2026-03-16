@@ -4,6 +4,8 @@
 **Hackathon Submission:** Gemini 3 Hackathon 2025
 **Stakeholders:** Farmers, Veterinarians, Government Officials
 
+**Deploy link:** https://gemini-powered-kheti-rakshak-sj81.vercel.app/
+
 ---
 
 ## 📖 Project Overview
